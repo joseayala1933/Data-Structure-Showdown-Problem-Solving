@@ -31,6 +31,9 @@ while True:
         print(has_duplicates(product_ids))
     except ValueError:
         print("Please enter only numbers separated by spaces.")
+# a set is the best data structure for this problem because it handles uniqueness and allows O(1) lookups.
+# each product ID is checked against the set to see if it already exists, if so, a duplicate is found right away.
+# this makes the algorithm efficient with overall O runtime since each ID is only processed once.
 
 """
 Problem 2: Order Manager
@@ -76,6 +79,9 @@ if __name__ == "__main__":
             print("Removed:", tq.remove_oldest_task())
         else:
             print("Invalid command. Try again.")
+# simulates a queue using a list with append() and pop(0).
+# appending tasks is O(1), but removing the oldest task with pop(0) is O(n) since all elements have t0 shift.
+# a queue is the natural data structure for a problem like this, as tasks need to be performed in the order they were added.
 
 """
 Problem 3: Unique Value Counter
@@ -121,3 +127,6 @@ if __name__ == "__main__":
                 print(f"Added {value}")
             except ValueError:
                 print("Please enter a valid number, 'count', or 'exit'.")
+# a set is the best data structure for this problem because it ignores duplicates and only stores unique values.
+# adding new values is O(1) and checking the number of unique values is also O(1) with len().
+# this makes it good for tracking unique elements when adding inputs.
